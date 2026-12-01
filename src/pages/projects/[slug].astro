@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 }
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, type, date, status, skills, contribution, outcome, image, gallery, video, evidence, showSummary } = project.data;
+const { title, summary, type, date, status, skills, contribution, outcome, image, gallery, video, evidence, showSummary, showCaseImage } = project.data;
 ---
 <Site title={title} description={summary} section="Projects">
   <article class="shell page case-study">
@@ -29,14 +29,19 @@ const { title, summary, type, date, status, skills, contribution, outcome, image
         </aside>
       )}
       <div class="case-primary">
-        {!showSummary && video && <a class="text-link case-content-demo" href="#video-heading">Watch the demo</a>}
-        {image && (
+        {image && showCaseImage && (
           <figure class="project-figure">
             <img src={projectAsset(project, image.path)} alt={image.alt} width={image.width} height={image.height} decoding="async" />
             <figcaption>{image.caption}</figcaption>
           </figure>
         )}
         <div class="prose"><Content /></div>
+        {!showSummary && (
+          <section class="case-skills" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">Skills</h2>
+            <ul class="skill-list">{skills.map((skill) => <li>{skill}</li>)}</ul>
+          </section>
+        )}
         {video && (
           <section class="case-video" aria-labelledby="video-heading">
             <h2 id="video-heading">Demo</h2>

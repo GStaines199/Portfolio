@@ -116,7 +116,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .case-grid .case-summary { grid-column: 2; grid-row: 1; }
 .case-grid .case-primary { grid-column: 1; grid-row: 1; }
 .case-content { max-width: 52rem; }
-.case-content-demo { display: inline-block; margin-bottom: 1rem; }
 .case-summary h2 { font-size: 1.3rem; }
 .case-summary dl { margin: .65rem 0 0; }
 .case-summary dl > div { padding: .6rem 0; border-bottom: 1px solid #c3d1da; }
@@ -140,8 +139,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .project-figure { margin: 0 0 1.65rem; }
 .project-figure img { border: 1px solid var(--line); border-radius: .4rem; }
 .project-figure figcaption { color: var(--muted); margin-top: .5rem; font-size: .925rem; }
-.case-video, .case-gallery { margin-top: 1.75rem; }
-.case-video h2, .case-gallery h2 { font-size: 1.52rem; margin-bottom: .65rem; }
+.case-video, .case-gallery, .case-skills { margin-top: 1.75rem; }
+.case-video h2, .case-gallery h2, .case-skills h2 { font-size: 1.52rem; margin-bottom: .65rem; }
 .case-video video { display: block; width: 100%; max-width: 100%; border-radius: .4rem; }
 .case-video .project-figure { margin-bottom: .65rem; }
 .case-video details { margin-top: .65rem; }

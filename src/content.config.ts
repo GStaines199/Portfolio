@@ -38,6 +38,7 @@ const projectSchema = z.object({
     transcript: z.string().min(1),
   }).optional(),
   showSummary: z.boolean().default(true),
+  showCaseImage: z.boolean().default(true),
   featured: z.boolean().default(false),
   order: z.number().int().nonnegative(),
 });
