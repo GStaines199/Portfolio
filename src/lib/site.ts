@@ -6,8 +6,10 @@ export const name = 'George Staines';
 export const linkedin = 'https://linkedin.com/in/george-staines';
 export const isRelease = process.env.PORTFOLIO_MODE === 'release';
 
-// Add the preferred email and approved profile URL after the publication review.
-export const contact: { email?: string; github?: string } = {};
+// Add the preferred public email after the publication review.
+export const contact: { email?: string; github?: string } = {
+  github: 'https://github.com/GStaines199',
+};
 export const cvApproved = false;
 
 export const categories = ['Robotics', 'Embedded systems', 'Mechanical design', 'Software', 'AI'] as const;
