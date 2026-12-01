@@ -2,14 +2,14 @@
 import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import ProjectHeader from '../../components/ProjectHeader.astro';
-import { getProjects, pathTo } from '../../lib/site';
+import { getProjects, pathTo, projectAsset } from '../../lib/site';
 
 export async function getStaticPaths() {
   return (await getProjects()).map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, type, date, status, skills, contribution, outcome, image, video, evidence } = project.data;
+const { title, summary, type, date, status, skills, contribution, outcome, image, gallery, video, evidence } = project.data;
 ---
 <Site title={title} description={summary} section="Projects">
   <article class="shell page case-study">
@@ -24,25 +24,40 @@ const { title, summary, type, date, status, skills, contribution, outcome, image
           <div><dt>Outcome</dt><dd>{outcome}</dd></div>
           <div><dt>Skills</dt><dd><ul class="skill-list">{skills.map((skill) => <li>{skill}</li>)}</ul></dd></div>
         </dl>
+        {video && <a class="text-link case-demo-link" href="#video-heading">Watch the demo</a>}
       </aside>
       <div class="case-primary">
         {image && (
           <figure class="project-figure">
-            <img src={pathTo(image.path)} alt={image.alt} width={image.width} height={image.height} decoding="async" />
+            <img src={projectAsset(project, image.path)} alt={image.alt} width={image.width} height={image.height} decoding="async" />
             <figcaption>{image.caption}</figcaption>
           </figure>
         )}
         <div class="prose"><Content /></div>
         {video && (
-          <div class="case-video">
+          <section class="case-video" aria-labelledby="video-heading">
+            <h2 id="video-heading">Demo</h2>
             <figure class="project-figure">
-              <video src={pathTo(video.path)} poster={pathTo(video.poster)} controls preload="none" playsinline aria-describedby="video-caption">
-                <track kind="captions" src={pathTo(video.captions)} srclang="en" label="English" />
+              <video src={projectAsset(project, video.path)} poster={projectAsset(project, video.poster)} controls preload="none" playsinline aria-describedby="video-caption">
+                <track kind="captions" src={projectAsset(project, video.captions)} srclang="en" label="English" />
               </video>
               <figcaption id="video-caption">{video.description}</figcaption>
             </figure>
             <details><summary>Video transcript</summary><p>{video.transcript}</p></details>
-          </div>
+          </section>
+        )}
+        {gallery.length > 0 && (
+          <section class="case-gallery" aria-labelledby="gallery-heading">
+            <h2 id="gallery-heading">More screenshots</h2>
+            <div class="case-gallery-grid">
+              {gallery.map((photo) => (
+                <figure class="project-figure">
+                  <img src={projectAsset(project, photo.path)} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
         )}
         {evidence.length > 0 && (
           <section class="prose" aria-labelledby="evidence-heading">

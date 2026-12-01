@@ -16,6 +16,10 @@ export function pathTo(path = '') {
   return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
 }
 
+export function projectAsset(project: Project, path: string) {
+  return pathTo(project.collection === 'reviewProjects' ? `review-media/${project.id}/${path}` : path);
+}
+
 export async function getProjects() {
   const approved = await getCollection('projects');
   if (isRelease && !approved.some((project) => project.data.featured)) {

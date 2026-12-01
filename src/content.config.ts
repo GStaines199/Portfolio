@@ -9,6 +9,13 @@ const localImage = z.string().regex(/^images\/[a-z\d][a-z\d._/-]*\.(avif|webp|pn
 const localMedia = (extensions: string) => z.string()
   .regex(new RegExp(`^media/[a-z\\d][a-z\\d._/-]*\\.(${extensions})$`, 'i'))
   .refine((path) => !path.split('/').includes('..'));
+const projectImage = z.object({
+  path: localImage,
+  alt: z.string().min(1),
+  caption: z.string().min(1),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
 
 const projectSchema = z.object({
   title: z.string().min(1),
@@ -21,7 +28,8 @@ const projectSchema = z.object({
   contribution: z.string().min(1),
   outcome: z.string().min(1),
   evidence: z.array(z.object({ label: z.string().min(1), url: z.url({ protocol: /^https$/ }) })).default([]),
-  image: z.object({ path: localImage, alt: z.string().min(1), caption: z.string().min(1), width: z.number().int().positive(), height: z.number().int().positive() }).optional(),
+  image: projectImage.optional(),
+  gallery: z.array(projectImage).default([]),
   video: z.object({
     path: localMedia('mp4|webm'),
     poster: localImage,

@@ -1,5 +1,5 @@
 ---
-import { pathTo, type Project } from '../lib/site';
+import { pathTo, projectAsset, type Project } from '../lib/site';
 
 interface Props {
   project: Project;
@@ -10,7 +10,7 @@ const { title, type, date, status, skills, outcome, categories, image } = projec
 ---
 <li class="project-card" data-project data-categories={categories.join('|')}>
   {image && (
-    <img class="card-photo" src={pathTo(image.path)} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+    <img class="card-photo" src={projectAsset(project, image.path)} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
   )}
   <article class="card-body">
     <p class="card-meta"><span>{type}</span><span aria-hidden="true">·</span><span>{date}</span></p>
