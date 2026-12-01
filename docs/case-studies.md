@@ -24,6 +24,8 @@ For a cleared project image, add an `image` object with `path`, `alt`, `caption`
 
 Set `showCaseImage: false` to use the image on the project card only. Set `showSummary: false` for a single-column case study. Describe the tools and their role in the case-study Markdown.
 
+The project card uses `summary` as its short introduction. Describe what someone will find in the case study. Use `outcome` for results. Cards without an image reserve a 16:9 thumbnail area.
+
 Add further figures through `gallery`, a list using those same image fields. A case-study image can show the whole interface and the gallery can highlight individual controls or outputs.
 
 For a cleared demo, add a `video` object. Use a short MP4 or WebM under `public/media`, an optimised poster under `public/images`, and a WebVTT caption file under `public/media`. Set `path`, `poster` and `captions` relative to `public`, then add a `description` and `transcript` covering the action. The browser loads the video on demand and provides standard playback controls.

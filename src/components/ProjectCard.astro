@@ -6,16 +6,18 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, type, date, status, skills, outcome, categories, image } = project.data;
+const { title, type, date, status, skills, summary, categories, image } = project.data;
 ---
 <li class="project-card" data-project data-categories={categories.join('|')}>
-  {image && (
+  {image ? (
     <img class="card-photo" src={projectAsset(project, image.path)} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+  ) : (
+    <div class="card-thumbnail-placeholder" aria-hidden="true"><span class="card-placeholder-icon"></span></div>
   )}
   <article class="card-body">
     <p class="card-meta"><span>{type}</span><span aria-hidden="true">·</span><span>{date}</span></p>
     <h3><a href={pathTo(`projects/${project.id}/`)}>{title}</a></h3>
-    <p class="card-outcome">{outcome}</p>
+    <p class="card-summary">{summary}</p>
     <ul class="skill-list" aria-label="Skills">
       {skills.slice(0, 3).map((skill) => <li>{skill}</li>)}
     </ul>
