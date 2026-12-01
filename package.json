@@ -1,0 +1,24 @@
+{
+  "name": "george-staines-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.22.3 <25" },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "check": "astro check",
+    "build": "astro build",
+    "build:release": "node scripts/release.mjs",
+    "preview": "astro preview --host 127.0.0.1",
+    "check:links": "node scripts/check-build.mjs"
+  },
+  "dependencies": {
+    "astro": "6.4.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}

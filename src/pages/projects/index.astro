@@ -1,0 +1,59 @@
+---
+import Site from '../../layouts/Site.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectHeader from '../../components/ProjectHeader.astro';
+import { categories, getProjects } from '../../lib/site';
+
+const projects = await getProjects();
+const available = new Set(projects.flatMap(({ data }) => data.categories));
+const filters = categories.filter((category) => available.has(category));
+const description = 'Explore projects in robotics, embedded systems and software.';
+---
+<Site title="Projects" description={description} section="Projects">
+  <div class="shell page">
+    <ProjectHeader title="Projects" description={description} />
+    {projects.length ? (
+      <>
+        {filters.length > 1 && (
+          <fieldset class="filters" data-filters hidden>
+            <legend>Filter by discipline</legend>
+            <div class="filter-options">
+              <button type="button" data-filter="" aria-pressed="true">All</button>
+              {filters.map((category) => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}
+            </div>
+          </fieldset>
+        )}
+        <p class="sr-only" data-count aria-live="polite"></p>
+        <section aria-labelledby="project-results">
+          <h2 class="sr-only" id="project-results">Project results</h2>
+          <ul class="project-grid">
+            {projects.map((project) => <ProjectCard project={project} />)}
+          </ul>
+        </section>
+      </>
+    ) : <p>Project case studies will appear here as they are published.</p>}
+  </div>
+</Site>
+<script>
+  const filters = document.querySelector<HTMLFieldSetElement>('[data-filters]');
+  const buttons = Array.from(filters?.querySelectorAll<HTMLButtonElement>('[data-filter]') ?? []);
+  const projects = document.querySelectorAll<HTMLElement>('[data-project]');
+  const announcement = document.querySelector('[data-count]');
+
+  if (filters) {
+    filters.hidden = false;
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const category = button.dataset.filter ?? '';
+        let visible = 0;
+        for (const project of projects) {
+          const matches = !category || (project.dataset.categories ?? '').split('|').includes(category);
+          project.hidden = !matches;
+          if (matches) visible++;
+        }
+        for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+        if (announcement) announcement.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'} shown`;
+      });
+    }
+  }
+</script>

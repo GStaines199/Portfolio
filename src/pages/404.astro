@@ -1,0 +1,11 @@
+---
+import Site from '../layouts/Site.astro';
+import ProjectHeader from '../components/ProjectHeader.astro';
+import { pathTo } from '../lib/site';
+---
+<Site title="Page not found" description="This page could not be found." indexable={false}>
+  <section class="shell page">
+    <ProjectHeader title="Page not found" description="The address may have changed." />
+    <div class="actions"><a class="button primary" href={pathTo()}>Home</a><a class="button secondary" href={pathTo('projects/')}>Projects</a></div>
+  </section>
+</Site>

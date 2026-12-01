@@ -1,0 +1,24 @@
+---
+import { pathTo, type Project } from '../lib/site';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, type, date, status, skills, outcome, categories, image } = project.data;
+---
+<li class="project-card" data-project data-categories={categories.join('|')}>
+  {image && (
+    <img class="card-photo" src={pathTo(image.path)} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+  )}
+  <article class="card-body">
+    <p class="card-meta"><span>{type}</span><span aria-hidden="true">·</span><span>{date}</span></p>
+    <h3><a href={pathTo(`projects/${project.id}/`)}>{title}</a></h3>
+    <p class="card-outcome">{outcome}</p>
+    <ul class="skill-list" aria-label="Skills">
+      {skills.slice(0, 3).map((skill) => <li>{skill}</li>)}
+    </ul>
+    <div class="card-foot"><span class="status">{status}</span></div>
+  </article>
+</li>

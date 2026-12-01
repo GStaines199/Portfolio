@@ -1,0 +1,25 @@
+---
+import { existsSync } from 'node:fs';
+import Site from '../../layouts/Site.astro';
+import ProjectHeader from '../../components/ProjectHeader.astro';
+import { pathTo } from '../../lib/site';
+import { getCvFile } from '../../lib/cv';
+const description = 'Education, engineering interests and practical experience.';
+const pdf = getCvFile();
+const canDownload = pdf && existsSync(pdf);
+---
+<Site title="CV" description={description} section="CV">
+  <article class="shell page">
+    <ProjectHeader title="CV" description={description} />
+    <div class="prose">
+      <h2>Education</h2>
+      <p><strong>Queensland University of Technology</strong><br />Bachelor of Engineering (Honours) / Bachelor of Information Technology<br />Majors in Mechatronics Engineering and Computer Science<br />Expected completion 2027</p>
+      <h2>Engineering experience</h2>
+      <p>Project work across mobile robot navigation, embedded electronics, simulation and applied software. My employment experience includes equipment maintenance, manufacturing and team supervision.</p>
+    </div>
+    <div class="actions page-actions">
+      {canDownload && <a class="button primary" href={pathTo('cv/george-staines-cv.pdf')} download>Download CV (PDF)</a>}
+      <a class={`button ${canDownload ? 'secondary' : 'primary'}`} href={pathTo('contact/')}>{canDownload ? 'Contact' : 'Contact me for a CV'}</a>
+    </div>
+  </article>
+</Site>

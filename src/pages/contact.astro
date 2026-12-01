@@ -1,0 +1,19 @@
+---
+import Site from '../layouts/Site.astro';
+import ProjectHeader from '../components/ProjectHeader.astro';
+import { contact, linkedin } from '../lib/site';
+const description = 'I’m based in Brisbane and interested in engineering opportunities across South East Queensland.';
+---
+<Site title="Contact" description={description} section="Contact">
+  <section class="shell page">
+    <ProjectHeader title="Contact" description={description} />
+    <div class="prose">
+      <h2>Get in touch</h2>
+      <ul class="contact-list">
+        <li><a class="text-link" href={linkedin}>Connect on LinkedIn</a></li>
+        {contact.email && <li><a class="text-link" href={`mailto:${contact.email}`}>Email George</a></li>}
+        {contact.github && <li><a class="text-link" href={contact.github}>View GitHub profile</a></li>}
+      </ul>
+    </div>
+  </section>
+</Site>

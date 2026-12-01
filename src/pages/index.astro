@@ -1,0 +1,43 @@
+---
+import Site from '../layouts/Site.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects, pathTo } from '../lib/site';
+
+const featured = (await getProjects()).filter(({ data }) => data.featured);
+---
+<Site section="Home">
+  <div class="hero-wrap">
+    <section class="shell hero" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow"><span class="rule" aria-hidden="true"></span> Brisbane, Australia</p>
+        <h1 id="intro-title">George Staines</h1>
+        <p class="hero-role">Mechatronics engineering <span>&amp; computer science</span></p>
+        <p class="lede">I’m a QUT student interested in how mechanical, electrical and software systems work together. My projects span robot navigation, simulated manipulation and software for practical tasks.</p>
+        <div class="actions">
+          <a class="button primary" href={pathTo('projects/')}>Explore projects</a>
+          <a class="button secondary" href={pathTo('cv/')}>View CV</a>
+        </div>
+      </div>
+      <aside class="focus-panel" aria-labelledby="focus-heading">
+        <h2 id="focus-heading">Engineering interests</h2>
+        <dl>
+          <div><dt>Robotics</dt><dd>Navigation and manipulation</dd></div>
+          <div><dt>Embedded systems</dt><dd>Sensors, actuation and feedback</dd></div>
+          <div><dt>Software</dt><dd>Simulation and practical tooling</dd></div>
+        </dl>
+        <p>Queensland University of Technology <span>Expected 2027</span></p>
+      </aside>
+    </section>
+  </div>
+  {featured.length > 0 && (
+    <section class="shell featured" aria-labelledby="featured-heading">
+      <div class="section-heading">
+        <h2 id="featured-heading">Featured projects</h2>
+        <a class="text-link" href={pathTo('projects/')}>All projects</a>
+      </div>
+      <ul class="project-grid">
+        {featured.map((project) => <ProjectCard project={project} />)}
+      </ul>
+    </section>
+  )}
+</Site>

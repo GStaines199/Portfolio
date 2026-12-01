@@ -1,0 +1,31 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Project = CollectionEntry<'projects'> | CollectionEntry<'reviewProjects'>;
+
+export const name = 'George Staines';
+export const linkedin = 'https://linkedin.com/in/george-staines';
+export const isRelease = process.env.PORTFOLIO_MODE === 'release';
+
+// Add the preferred email and approved profile URL after the publication review.
+export const contact: { email?: string; github?: string } = {};
+export const cvApproved = false;
+
+export const categories = ['Robotics', 'Embedded systems', 'Mechanical design', 'Software', 'AI'] as const;
+
+export function pathTo(path = '') {
+  return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+}
+
+export async function getProjects() {
+  const approved = await getCollection('projects');
+  if (isRelease && !approved.some((project) => project.data.featured)) {
+    throw new Error('Approve at least one featured project before building the public site.');
+  }
+  const entries = new Map<string, Project>(approved.map((entry) => [entry.id, entry]));
+  if (!isRelease) {
+    for (const entry of await getCollection('reviewProjects')) {
+      if (!entries.has(entry.id)) entries.set(entry.id, entry);
+    }
+  }
+  return [...entries.values()].sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'en-AU'));
+}
