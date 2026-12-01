@@ -36,12 +36,6 @@ const { title, summary, type, date, status, skills, contribution, outcome, image
           </figure>
         )}
         <div class="prose"><Content /></div>
-        {!showSummary && (
-          <section class="case-skills" aria-labelledby="skills-heading">
-            <h2 id="skills-heading">Skills</h2>
-            <ul class="skill-list">{skills.map((skill) => <li>{skill}</li>)}</ul>
-          </section>
-        )}
         {video && (
           <section class="case-video" aria-labelledby="video-heading">
             <h2 id="video-heading">Demo</h2>
