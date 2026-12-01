@@ -17,7 +17,7 @@ export default defineConfig({
   site: release ? origin : undefined,
   base,
   outDir: release ? './dist' : './.preview-dist',
-  trailingSlash: 'always',
+  trailingSlash: 'ignore',
   build: { format: 'directory' },
   devToolbar: { enabled: false },
 });

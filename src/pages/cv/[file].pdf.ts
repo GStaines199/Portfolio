@@ -9,7 +9,7 @@ export const getStaticPaths: GetStaticPaths = () => {
     throw new Error('The approved CV PDF is missing from src/content.');
   }
   return file && existsSync(file)
-    ? [{ params: { file: 'george-staines-cv.pdf' }, props: { file } }]
+    ? [{ params: { file: 'george-staines-cv' }, props: { file } }]
     : [];
 };
 

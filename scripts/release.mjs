@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 if (process.env.PORTFOLIO_RELEASE_APPROVED !== 'yes') {
@@ -12,7 +12,9 @@ if (existsSync('review')) {
   process.exit(1);
 }
 
-const astro = new URL('../node_modules/astro/astro.js', import.meta.url);
+const manifest = new URL('../node_modules/astro/package.json', import.meta.url);
+const { bin } = JSON.parse(readFileSync(manifest, 'utf8'));
+const astro = new URL(bin.astro, manifest);
 const result = spawnSync(process.execPath, [fileURLToPath(astro), 'build'], {
   stdio: 'inherit',
   env: { ...process.env, PORTFOLIO_MODE: 'release' },
