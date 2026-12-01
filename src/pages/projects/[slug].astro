@@ -14,7 +14,7 @@ const { title, summary, type, date, status, skills, contribution, outcome, image
 <Site title={title} description={summary} section="Projects">
   <article class="shell page case-study">
     <a class="text-link back-link" href={pathTo('projects/')}>All projects</a>
-    <ProjectHeader title={title} description={summary} label={`${type} · ${date}`} />
+    <ProjectHeader title={title} description={summary} label={date ? `${type} · ${date}` : type} />
     <div class={showSummary ? 'case-grid' : 'case-content'}>
       {showSummary && (
         <aside class="case-summary" aria-labelledby="summary-heading">

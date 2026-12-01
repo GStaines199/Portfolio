@@ -3,7 +3,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const categories = z.enum(['Robotics', 'Embedded systems', 'Mechanical design', 'Software', 'AI']);
+const categories = z.enum(['Robotics', 'Embedded systems', 'Mechanical design', 'Control systems', 'Software', 'AI', 'Research']);
 const localImage = z.string().regex(/^images\/[a-z\d][a-z\d._/-]*\.(avif|webp|png|jpe?g)$/i)
   .refine((path) => !path.split('/').includes('..'));
 const localMedia = (extensions: string) => z.string()
@@ -20,9 +20,9 @@ const projectImage = z.object({
 const projectSchema = z.object({
   title: z.string().min(1),
   summary: z.string().min(1),
-  type: z.enum(['Personal project', 'University team project', 'University coursework', 'Research capstone', 'Industry capstone']),
+  type: z.enum(['Personal project', 'University team project', 'University coursework', 'Literature review', 'Research capstone', 'Industry capstone']),
   status: z.enum(['Prototype', 'Completed', 'Ongoing']),
-  date: z.string().regex(/^\d{4}$/),
+  date: z.string().regex(/^\d{4}$/).optional(),
   categories: z.array(categories).min(1),
   skills: z.array(z.string().min(1)).min(1),
   contribution: z.string().min(1),

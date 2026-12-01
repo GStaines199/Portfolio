@@ -12,7 +12,7 @@ export const contact: { email?: string; github?: string } = {
 };
 export const cvApproved = false;
 
-export const categories = ['Robotics', 'Embedded systems', 'Mechanical design', 'Software', 'AI'] as const;
+export const categories = ['Robotics', 'Embedded systems', 'Mechanical design', 'Control systems', 'Software', 'AI', 'Research'] as const;
 
 export function pathTo(path = '') {
   return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;

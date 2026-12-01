@@ -24,7 +24,7 @@ For a cleared project image, add an `image` object with `path`, `alt`, `caption`
 
 Set `showCaseImage: false` to use the image on the project card only. Set `showSummary: false` for a single-column case study. Describe the tools and their role in the case-study Markdown.
 
-The project card uses `summary` as its short introduction. Describe what someone will find in the case study. Use `outcome` for results. Cards without an image reserve a 16:9 thumbnail area.
+The project card uses `summary` as its short introduction. Describe what someone will find in the case study. Use `outcome` for results. Cards without an image reserve a 16:9 thumbnail area. Omit `date` when the project year is unknown.
 
 Add further figures through `gallery`, a list using those same image fields. A case-study image can show the whole interface and the gallery can highlight individual controls or outputs.
 

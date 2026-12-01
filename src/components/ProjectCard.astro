@@ -15,7 +15,10 @@ const { title, type, date, status, skills, summary, categories, image } = projec
     <div class="card-thumbnail-placeholder" aria-hidden="true"><span class="card-placeholder-icon"></span></div>
   )}
   <article class="card-body">
-    <p class="card-meta"><span>{type}</span><span aria-hidden="true">·</span><span>{date}</span></p>
+    <p class="card-meta">
+      <span>{type}</span>
+      {date && <><span aria-hidden="true">·</span><span>{date}</span></>}
+    </p>
     <h3><a href={pathTo(`projects/${project.id}/`)}>{title}</a></h3>
     <p class="card-summary">{summary}</p>
     <ul class="skill-list" aria-label="Skills">
