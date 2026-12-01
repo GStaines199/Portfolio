@@ -115,6 +115,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .case-summary { background: #e9f0f4; border: 1px solid var(--line); border-radius: .65rem; padding: 1.25rem; }
 .case-grid .case-summary { grid-column: 2; grid-row: 1; }
 .case-grid .case-primary { grid-column: 1; grid-row: 1; }
+.case-content { max-width: 52rem; }
+.case-content-demo { display: inline-block; margin-bottom: 1rem; }
 .case-summary h2 { font-size: 1.3rem; }
 .case-summary dl { margin: .65rem 0 0; }
 .case-summary dl > div { padding: .6rem 0; border-bottom: 1px solid #c3d1da; }

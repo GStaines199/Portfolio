@@ -9,24 +9,27 @@ export async function getStaticPaths() {
 }
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, type, date, status, skills, contribution, outcome, image, gallery, video, evidence } = project.data;
+const { title, summary, type, date, status, skills, contribution, outcome, image, gallery, video, evidence, showSummary } = project.data;
 ---
 <Site title={title} description={summary} section="Projects">
   <article class="shell page case-study">
     <a class="text-link back-link" href={pathTo('projects/')}>All projects</a>
     <ProjectHeader title={title} description={summary} label={`${type} · ${date}`} />
-    <div class="case-grid">
-      <aside class="case-summary" aria-labelledby="summary-heading">
-        <h2 id="summary-heading">Project summary</h2>
-        <dl>
-          <div><dt>Status</dt><dd><span class="status">{status}</span></dd></div>
-          <div><dt>My contribution</dt><dd>{contribution}</dd></div>
-          <div><dt>Outcome</dt><dd>{outcome}</dd></div>
-          <div><dt>Skills</dt><dd><ul class="skill-list">{skills.map((skill) => <li>{skill}</li>)}</ul></dd></div>
-        </dl>
-        {video && <a class="text-link case-demo-link" href="#video-heading">Watch the demo</a>}
-      </aside>
+    <div class={showSummary ? 'case-grid' : 'case-content'}>
+      {showSummary && (
+        <aside class="case-summary" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Project summary</h2>
+          <dl>
+            <div><dt>Status</dt><dd><span class="status">{status}</span></dd></div>
+            <div><dt>My contribution</dt><dd>{contribution}</dd></div>
+            <div><dt>Outcome</dt><dd>{outcome}</dd></div>
+            <div><dt>Skills</dt><dd><ul class="skill-list">{skills.map((skill) => <li>{skill}</li>)}</ul></dd></div>
+          </dl>
+          {video && <a class="text-link case-demo-link" href="#video-heading">Watch the demo</a>}
+        </aside>
+      )}
       <div class="case-primary">
+        {!showSummary && video && <a class="text-link case-content-demo" href="#video-heading">Watch the demo</a>}
         {image && (
           <figure class="project-figure">
             <img src={projectAsset(project, image.path)} alt={image.alt} width={image.width} height={image.height} decoding="async" />
