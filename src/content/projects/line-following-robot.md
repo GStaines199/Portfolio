@@ -60,6 +60,10 @@ order: 10
 
 Our EGB220 team built one robot with two subsystems. The drive base had to follow a marked course and detect the slow zone. Once there, the onboard infrared tracker had to find and follow a light source.
 
+## What I built
+
+I led the tracker software and designed and soldered custom PCBs, including the Teensy carrier. I also helped debug the line-following code and the UART connection between the two boards.
+
 ## Line-following subsystem
 
 The drive base sampled its line sensors and used their readings to estimate how far the robot had drifted from the line. The controller adjusted motor output to correct that error. It also detected the course markers that indicated when to activate or stop the infrared tracker.
@@ -68,9 +72,13 @@ The drive base sampled its line sensors and used their readings to estimate how 
 
 Four infrared phototransistors measured light around the tracking head. Comparing readings from opposite sensors gave the tracker a direction to move. Two servos corrected the horizontal and vertical aim. The tracker waited for a message from the drive base before searching.
 
-## My contribution
+## Bench test and integration fault
 
-I led the tracker software and designed and soldered its sensor and controller PCBs. I also helped debug the line-following code and the UART connection between the two boards.
+In standalone tests, the tracker followed a target from **400 mm**, showed its status on the LEDs and reported tracking to the Spark board. An unresolved UART fault affected automatic activation during the final integrated demonstration. The standalone test confirmed that the tracker could sense and follow the target. The integrated test exposed a failure in the automatic activation path.
+
+## What I would test next
+
+I would log the drive board’s start command and the tracker’s received messages during repeated slow-zone entries. Comparing those logs with the tracker’s state transitions would help narrow down where activation fails.
 
 ## Tools and how we used them
 
@@ -78,7 +86,3 @@ I led the tracker software and designed and soldered its sensor and controller P
 - I used **Arduino C++ on a Teensy 2.0** to implement the tracker’s idle, search and tracking states and control both servos.
 - I designed **custom PCBs** for the infrared phototransistors and for connecting the Teensy to the sensors, servos and status LEDs.
 - We used **UART** to pass start and stop commands to the tracker and send tracking status back to the drive base.
-
-## Outcome
-
-In standalone tests, the tracker followed a target from **400 mm**, showed its status on the LEDs and reported tracking to the Spark board. An unresolved UART fault affected automatic activation during the final integrated demonstration. Testing the tracker independently let us confirm that its sensing and motion worked while the two-board integration still needed debugging.

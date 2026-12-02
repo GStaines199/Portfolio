@@ -7,7 +7,7 @@ date: "2025"
 categories: [Robotics, Embedded systems]
 skills: [Python, Mecanum drive, IMU feedback, State machines]
 contribution: I contributed to the navigation and control subsystem, including sensor-driven transitions and integration with the drive and vision interfaces.
-outcome: The prototype implemented a staged controller for finding and approaching a picking station.
+outcome: In a recorded physical test, the robot navigated between model shelves and entered the marked zone.
 image:
   path: images/warehouse-robot/warehouse-robot.webp
   alt: Physical warehouse robot with mecanum wheels, a raised chassis and a front gripper.
@@ -46,21 +46,23 @@ order: 1
 
 The team needed a warehouse robot that could read an order, approach a picking station and move between order-handling stages. A mecanum-drive platform gave the robot the ability to translate laterally. Station detections arrived through a separate vision subsystem, so the navigation code needed to handle uncertain observations and coordinate movement with the rest of the robot.
 
-## Navigation design
+## My contribution to navigation
 
 I worked on navigation and control in the team’s Python code. The camera pipeline supplied the station’s range and bearing. The IMU supplied yaw. I used a state machine so the robot could acquire the station, align its heading, approach and stop in separate stages. The controller checked detections across successive frames before leaving the acquisition stage. It then corrected bearing before driving closer and used a range threshold to end the approach.
 
 The wheel-drive routines and vision subsystem were integrated into the team controller. My contribution was in navigation and control within that shared system.
 
-I also wrote a standalone obstacle-handling prototype. It used camera detections to distinguish an upright obstruction from a speed bump and selected a sideways manoeuvre or lower speed. This experiment was separate from the station-approach demonstration.
+## Separate obstacle-handling prototype
 
-## Prototype demonstration
+I wrote a standalone controller to explore how the robot could respond to different obstacles. It used camera detections to distinguish an upright obstruction from a speed bump and selected a sideways manoeuvre or lower speed. The recorded course run tested station approach.
 
-The submitted navigation video shows the warehouse course in simulation and the physical prototype on the test floor. The original flowchart shows how the approach fitted into the wider order-handling sequence.
+## What the course test showed
 
-## Limits and next validation
+In the recorded run, the physical robot moved between the shelves and crossed into the yellow zone. The simulator image shows the course layout, and the flowchart shows where approach fits into the full order-handling sequence. In the inspected code snapshot, pickup and release were still unfinished.
 
-The demo records one navigation run. Pickup and release are marked as unfinished in the inspected code snapshot. Alignment accuracy, ramp drift and completed order counts would need separate test records.
+## What I would measure next
+
+I would repeat the approach from several starting headings and log the final heading error, stopping distance from the station and whether each run entered the zone. That would give me enough evidence to tune the controller and assess repeatability. Ramp drift and full order completion would need separate tests.
 
 ## Tools and how we used them
 

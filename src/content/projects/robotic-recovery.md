@@ -34,13 +34,13 @@ order: 3
 
 Can a robot detect a failure during manipulation and recover at the point of failure? The broader project concerns bimanual nut-and-bolt assembly. The initial experiment used a single simulated arm and a bottle-handling task to isolate one failure mode.
 
-## Prototype and method
+## What I built and how I tested it
 
-I built staged manipulation logic in MuJoCo for a simulated UFACTORY xArm7. In the bottle task, the scripted recovery detects contact loss, increases the grip command and repeats the interrupted movement. The comparison used matched trial inputs for position, orientation, density, friction and pose-estimation error.
+I built staged manipulation logic in MuJoCo for a simulated UFACTORY xArm7. In the bottle task, the scripted recovery detects contact loss, increases the grip command and repeats the interrupted movement. I reused the same 100 sets of trial inputs across conditions so that differences in starting pose, material properties and pose-estimation error were controlled.
 
 ## What the experiment found
 
-The October 2026 progress report records three sets of 100 simulated trials. The nominal condition completed 99 tasks. Under injected insufficient grip, 0 tasks completed without recovery and 98 completed with scripted recovery. The two remaining runs recovered from contact loss and subsequently failed at placement. That difference helps identify placement as the next stage to investigate.
+The October 2026 progress report records **99 of 100** completions with nominal grip. Under injected insufficient grip, **98 of 100** completed with scripted recovery and **0 of 100** completed with recovery disabled. I logged failures by stage. The two unsuccessful recovery runs regained contact and then failed at placement, identifying a separate issue to diagnose.
 
 ## Lid positioning tests
 
@@ -50,9 +50,9 @@ The lid-positioning prototype completed **10 of 10** simulated trials with fixed
 
 I built a separate single-arm scene with an upright bolt and a fixed nut to isolate acting-arm alignment before adding bimanual coordination. In the four fixed-scene verification runs shown in my progress presentation, grasp, lift and pre-alignment passed, but **engagement failed in all four** with recovery disabled. The engagement check used a simplified simulation model. I recorded the failed stage and the lateral error to guide the next diagnosis.
 
-## Limits and next steps
+## What I would test next
 
-The completion figures apply to the simulated bottle task under the tested conditions. Bimanual manipulation, comparison with a full reset and restart, learned recovery and physical robot validation are future work.
+I would replay the two placement failures, inspect the object pose and contact history before release, and compare them with successful trials. On the same trial inputs, I would also compare the scripted retry with a full reset and restart, measuring completion rate and time to finish. The current results cover the single-arm simulation. Physical robot validation and bimanual manipulation are future work.
 
 ## Tools and how I used them
 
