@@ -18,9 +18,10 @@ export const getStaticPaths: GetStaticPaths = async () => {
   if (isRelease) return [];
 
   return (await getProjects()).filter((project) => project.collection === 'reviewProjects').flatMap(({ id, data }) => {
-    const { image, gallery, video } = data;
+    const { image, caseHighlight, gallery, video } = data;
     const paths = new Set(gallery.map(({ path }) => path));
     if (image) paths.add(image.path);
+    if (caseHighlight) paths.add(caseHighlight.image.path);
     if (video) {
       paths.add(video.path);
       paths.add(video.poster);

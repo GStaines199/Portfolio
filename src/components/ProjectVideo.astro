@@ -1,0 +1,23 @@
+---
+import { projectAsset, type Project } from '../lib/site';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { video } = project.data;
+---
+
+{video && (
+  <section class:list={['case-video', { 'case-video-intro': video.placement === 'intro' }]} aria-labelledby="video-heading">
+    <h2 id="video-heading">Demo</h2>
+    <figure class="project-figure">
+      <video src={projectAsset(project, video.path)} poster={projectAsset(project, video.poster)} controls preload="none" playsinline aria-describedby="video-caption">
+        <track kind="captions" src={projectAsset(project, video.captions)} srclang="en" label="English" />
+      </video>
+      <figcaption id="video-caption">{video.description}</figcaption>
+    </figure>
+    <details><summary>Video transcript</summary><p>{video.transcript}</p></details>
+  </section>
+)}

@@ -7,6 +7,7 @@ import { categories, contact, getProjects } from '../../lib/site';
 const projects = await getProjects();
 const available = new Set(projects.flatMap(({ data }) => data.categories));
 const filters = categories.filter((category) => available.has(category));
+const hasPracticalBuilds = projects.some(({ data }) => data.practicalBuild);
 const description = 'Explore projects in robotics, embedded systems and software.';
 ---
 <Site title="Projects" description={description} section="Projects">
@@ -15,11 +16,12 @@ const description = 'Explore projects in robotics, embedded systems and software
     {contact.github && <p><a class="text-link" href={contact.github}>View GitHub profile</a></p>}
     {projects.length ? (
       <>
-        {filters.length > 1 && (
+        {(filters.length > 1 || hasPracticalBuilds) && (
           <fieldset class="filters" data-filters hidden>
-            <legend>Filter by discipline</legend>
+            <legend>Filter projects</legend>
             <div class="filter-options">
               <button type="button" data-filter="" aria-pressed="true">All</button>
+              {hasPracticalBuilds && <button type="button" data-filter="practical-builds" aria-pressed="false">Practical builds</button>}
               {filters.map((category) => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}
             </div>
           </fieldset>
@@ -48,7 +50,9 @@ const description = 'Explore projects in robotics, embedded systems and software
         const category = button.dataset.filter ?? '';
         let visible = 0;
         for (const project of projects) {
-          const matches = !category || (project.dataset.categories ?? '').split('|').includes(category);
+          const matches = category === 'practical-builds'
+            ? project.dataset.practicalBuild === 'true'
+            : !category || (project.dataset.categories ?? '').split('|').includes(category);
           project.hidden = !matches;
           if (matches) visible++;
         }

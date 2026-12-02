@@ -26,6 +26,7 @@ Use the same `PORTFOLIO_BASE` for the build and link check to exercise a Pages p
 
 - Add an approved case study under `src/content/projects/`, using a lowercase, hyphenated filename for its URL slug. See [the case study guide](docs/case-studies.md).
 - Add cleared, optimised images under `public/images/` and reference them in a project’s `image` field, with a caption, dimensions and descriptive alt text.
+- Set a project’s `sourceCode.url` to its public GitHub repository or the directory containing the relevant code. Use `sourceCode.label` when the link covers only part of the project. Verify the destination in a signed-out browser before release.
 - Add approved professional contact links in `src/lib/site.ts`. To enable the PDF download, place the reviewed PDF at `src/content/george-staines-cv.pdf` and set `cvApproved` there.
 - Use `pnpm check`, `pnpm build` and `pnpm check:links` after editing. Check screenshots and keyboard navigation if the layout changes.
 

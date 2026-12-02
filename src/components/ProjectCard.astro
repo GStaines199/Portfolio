@@ -6,13 +6,13 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, type, date, status, skills, summary, categories, image } = project.data;
+const { title, type, date, status, skills, summary, categories, image, practicalBuild } = project.data;
 ---
-<li class="project-card" data-project data-categories={categories.join('|')}>
+<li class="project-card" data-project data-categories={categories.join('|')} data-practical-build={practicalBuild ? 'true' : undefined}>
   {image ? (
     <img class="card-photo" src={projectAsset(project, image.path)} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
   ) : (
-    <div class="card-thumbnail-placeholder" aria-hidden="true"><span class="card-placeholder-icon"></span></div>
+    <div class="card-thumbnail-placeholder" aria-hidden="true"></div>
   )}
   <article class="card-body">
     <p class="card-meta">

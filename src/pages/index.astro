@@ -3,7 +3,9 @@ import Site from '../layouts/Site.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getProjects, pathTo } from '../lib/site';
 
-const featured = (await getProjects()).filter(({ data }) => data.featured);
+const featured = (await getProjects())
+  .filter(({ data }) => data.featured)
+  .sort((first, second) => Number(second.data.practicalBuild) - Number(first.data.practicalBuild));
 ---
 <Site section="Home">
   <div class="hero-wrap">
@@ -22,10 +24,11 @@ const featured = (await getProjects()).filter(({ data }) => data.featured);
         <h2 id="focus-heading">Engineering interests</h2>
         <dl>
           <div><dt>Robotics</dt><dd>Navigation and manipulation</dd></div>
-          <div><dt>Embedded systems</dt><dd>Sensors, actuation and feedback</dd></div>
-          <div><dt>Software</dt><dd>Simulation and practical tooling</dd></div>
+          <div><dt>Machine learning</dt><dd>Model training and evaluation</dd></div>
+          <div><dt>AI</dt><dd>Computer vision and intelligent systems</dd></div>
+          <div><dt>Control systems</dt><dd>Feedback and system identification</dd></div>
         </dl>
-        <p>Queensland University of Technology <span>Expected 2027</span></p>
+        <p>Queensland University of Technology</p>
       </aside>
     </section>
   </div>

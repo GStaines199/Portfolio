@@ -27,8 +27,17 @@ const projectSchema = z.object({
   skills: z.array(z.string().min(1)).min(1),
   contribution: z.string().min(1),
   outcome: z.string().min(1),
+  sourceCode: z.object({
+    url: z.url({ protocol: /^https$/, hostname: /^github\.com$/ }),
+    label: z.string().trim().min(1).default('View code on GitHub'),
+  }).optional(),
   evidence: z.array(z.object({ label: z.string().min(1), url: z.url({ protocol: /^https$/ }) })).default([]),
   image: projectImage.optional(),
+  caseHighlight: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    image: projectImage,
+  }).optional(),
   gallery: z.array(projectImage).default([]),
   video: z.object({
     path: localMedia('mp4|webm'),
@@ -36,10 +45,12 @@ const projectSchema = z.object({
     captions: localMedia('vtt'),
     description: z.string().min(1),
     transcript: z.string().min(1),
+    placement: z.enum(['intro', 'after-content']).default('after-content'),
   }).optional(),
   showSummary: z.boolean().default(true),
   showCaseImage: z.boolean().default(true),
   featured: z.boolean().default(false),
+  practicalBuild: z.boolean().default(false),
   order: z.number().int().nonnegative(),
 });
 

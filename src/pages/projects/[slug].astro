@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import ProjectHeader from '../../components/ProjectHeader.astro';
+import ProjectVideo from '../../components/ProjectVideo.astro';
 import { getProjects, pathTo, projectAsset } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -9,7 +10,7 @@ export async function getStaticPaths() {
 }
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, type, date, status, skills, contribution, outcome, image, gallery, video, evidence, showSummary, showCaseImage } = project.data;
+const { title, summary, type, date, status, skills, contribution, outcome, image, caseHighlight, gallery, video, sourceCode, evidence, showSummary, showCaseImage } = project.data;
 ---
 <Site title={title} description={summary} section="Projects">
   <article class="shell page case-study">
@@ -29,6 +30,20 @@ const { title, summary, type, date, status, skills, contribution, outcome, image
         </aside>
       )}
       <div class="case-primary">
+        {sourceCode && <a class="text-link case-code-link" href={sourceCode.url}>{sourceCode.label}</a>}
+        {video?.placement === 'intro' && <ProjectVideo project={project} />}
+        {caseHighlight && (
+          <section class="case-highlight" aria-labelledby="case-highlight-heading">
+            <div class="prose">
+              <h2 id="case-highlight-heading">{caseHighlight.title}</h2>
+              <p>{caseHighlight.description}</p>
+            </div>
+            <figure class="project-figure">
+              <img src={projectAsset(project, caseHighlight.image.path)} alt={caseHighlight.image.alt} width={caseHighlight.image.width} height={caseHighlight.image.height} decoding="async" />
+              <figcaption>{caseHighlight.image.caption}</figcaption>
+            </figure>
+          </section>
+        )}
         {image && showCaseImage && (
           <figure class="project-figure">
             <img src={projectAsset(project, image.path)} alt={image.alt} width={image.width} height={image.height} decoding="async" />
@@ -36,21 +51,10 @@ const { title, summary, type, date, status, skills, contribution, outcome, image
           </figure>
         )}
         <div class="prose"><Content /></div>
-        {video && (
-          <section class="case-video" aria-labelledby="video-heading">
-            <h2 id="video-heading">Demo</h2>
-            <figure class="project-figure">
-              <video src={projectAsset(project, video.path)} poster={projectAsset(project, video.poster)} controls preload="none" playsinline aria-describedby="video-caption">
-                <track kind="captions" src={projectAsset(project, video.captions)} srclang="en" label="English" />
-              </video>
-              <figcaption id="video-caption">{video.description}</figcaption>
-            </figure>
-            <details><summary>Video transcript</summary><p>{video.transcript}</p></details>
-          </section>
-        )}
+        {video?.placement === 'after-content' && <ProjectVideo project={project} />}
         {gallery.length > 0 && (
           <section class="case-gallery" aria-labelledby="gallery-heading">
-            <h2 id="gallery-heading">More screenshots</h2>
+            <h2 id="gallery-heading">Project images</h2>
             <div class="case-gallery-grid">
               {gallery.map((photo) => (
                 <figure class="project-figure">
