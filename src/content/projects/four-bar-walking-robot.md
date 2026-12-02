@@ -36,7 +36,7 @@ video:
     The robot advances across the floor as the camera follows it.
 showSummary: false
 showCaseImage: false
-featured: true
+featured: false
 practicalBuild: true
 order: 5
 ---
