@@ -21,6 +21,7 @@ gallery:
     width: 1280
     height: 720
 showSummary: false
+featured: true
 order: 12
 ---
 
