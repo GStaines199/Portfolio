@@ -9,9 +9,9 @@ skills: [Python, YOLO-OBB, DOTA, Model evaluation]
 contribution: I contributed the YOLO oriented bounding-box workflow, including the tiled-image experiments.
 outcome: The final tiled YOLO11s-OBB validation run achieved 79.92% mAP at IoU 0.50 and 59.07% mAP across IoU thresholds from 0.50 to 0.95.
 image:
-  path: images/aerial-object-detection/yolo-airport-detections.jpg
-  alt: Overhead view of an airport apron with several parked aircraft marked by blue rotated prediction boxes.
-  caption: Saved YOLO11s-OBB predictions for multiple aircraft in one DOTA test image. The labels show the predicted class and confidence score.
+  path: images/aerial-object-detection/yolo-airport-multi-class.jpg
+  alt: Overhead airport image with blue boxes around planes, a yellow box around a helicopter and white boxes around small ground vehicles.
+  caption: A single DOTA test image with saved YOLO11s-OBB predictions for planes, a helicopter and small ground vehicles. The labels show the predicted class and confidence score.
   width: 1024
   height: 1024
 gallery:
